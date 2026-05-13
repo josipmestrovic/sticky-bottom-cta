@@ -1,0 +1,135 @@
+/* =============================================================
+   Sticky Bottom CTA
+   ============================================================= */
+
+.sticky-cta {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+.sticky-cta--hidden {
+    transform: translateY(150%);
+    opacity: 0;
+}
+
+.sticky-cta--visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Inner pill container */
+.sticky-cta__container {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Text block (desktop) */
+.sticky-cta__text-wrapper {
+    display: block;
+}
+
+.sticky-cta__title {
+    margin: 0 0 5px 0 !important;
+    font-weight: 800;
+    font-size: 24px;
+    color: #2a2730;
+    line-height: 1.2;
+}
+
+.sticky-cta__description {
+    margin: 0;
+    font-size: 18px;
+    color: #5a595e;
+}
+
+.sticky-cta__email-link {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* Action area */
+.sticky-cta__action-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+/* Visual styling for the button itself comes from `.bht-cta` in
+   /style.css — this module only sets layout-specific tweaks (mobile
+   width cap). */
+.sticky-cta__button {
+    white-space: nowrap;
+}
+
+/* Mobile-only email block — hidden on desktop */
+.sticky-cta__email-mobile {
+    display: none;
+}
+
+/* =============================================================
+   Mobile (≤ 950px)
+   ============================================================= */
+@media screen and (max-width: 950px) {
+    .sticky-cta {
+        bottom: 0;
+    }
+
+    .sticky-cta__container {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        flex-direction: column;
+        padding: 12px 0 6px 0;
+        text-align: center;
+    }
+
+    .sticky-cta__text-wrapper {
+        display: none;
+    }
+
+    .sticky-cta__action-wrapper {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sticky-cta__button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .sticky-cta__email-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #5a595e;
+        font-weight: 600;
+        margin-top: 5px;
+    }
+
+    .sticky-cta__email-address {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 17px;
+    }
+}
